@@ -1,0 +1,20 @@
+/* Shared by every door. Change it together, not alone. */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&family=Public+Sans:wght@400;600&display=swap");
+
+:root {
+  --night: #0e1116;
+  --chalk: #e9ebe6;
+  --paper: #f3f4ef;
+  --ink: #17191c;
+  --lamp: #f5d58a;
+  --beacon: #c41e5c;
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Public Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.5 var(--sans); }
+h1, h2 { font-family: var(--serif); font-weight: 400; }
+a { color: var(--beacon); }
+input, button, select, textarea { font: inherit; min-height: 48px; }
+:focus-visible { outline: 3px solid var(--beacon); outline-offset: 3px; }

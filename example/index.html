@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split the tip</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  main { max-width: 26em; margin: 0 auto; padding: 36px 20px; }
+  h1 { font-size: 38px; line-height: 1.1; margin: 0 0 28px; }
+  label, legend { display: block; font-weight: 600; margin-bottom: 8px; padding: 0; }
+  input { width: 100%; font-size: 24px; padding: 8px 14px; border: 1px solid #aab0a8; border-radius: 6px; background: #fff; margin-bottom: 22px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+  .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .choices button { border: 1px solid #aab0a8; border-radius: 6px; background: #fff; color: var(--ink); }
+  .choices button[aria-pressed="true"] { background: var(--ink); color: var(--chalk); border-color: var(--ink); }
+  #answer { background: var(--lamp); border-radius: 6px; padding: 20px; margin-bottom: 28px; }
+  #each { font: 400 60px/1.05 var(--serif); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Split the tip</h1>
+
+  <label for="bill">The bill, in dollars</label>
+  <input id="bill" inputmode="decimal" autocomplete="off">
+
+  <fieldset>
+    <legend>Tip</legend>
+    <div class="choices">
+      <button type="button" data-tip="15" aria-pressed="false">15%</button>
+      <button type="button" data-tip="18" aria-pressed="false">18%</button>
+      <button type="button" data-tip="20" aria-pressed="true">20%</button>
+    </div>
+  </fieldset>
+
+  <label for="people">How many people?</label>
+  <input id="people" inputmode="numeric" autocomplete="off" value="2">
+
+  <div id="answer" aria-live="polite">
+    <div>Each person pays</div>
+    <div id="each">$0.00</div>
+    <div id="note">Type the bill to start.</div>
+  </div>
+
+  <a href="../index.html">Back to the four doors</a>
+</main>
+
+<script>
+  let tip = 20;
+
+  function update() {
+    const bill = Number(document.getElementById("bill").value);
+    const people = Number(document.getElementById("people").value);
+    const each = document.getElementById("each");
+    const note = document.getElementById("note");
+
+    if (!(bill > 0) || bill > 100000) {
+      each.textContent = "$0.00";
+      note.textContent = "Type a bill between $0.01 and $100,000.";
+      return;
+    }
+    if (!Number.isInteger(people) || people < 1) {
+      each.textContent = "$0.00";
+      note.textContent = "It takes at least one whole person to pay.";
+      return;
+    }
+
+    const total = bill * (1 + tip / 100);
+    each.textContent = "$" + (total / people).toFixed(2);
+    note.textContent = "Total with tip: $" + total.toFixed(2);
+  }
+
+  for (const button of document.querySelectorAll("[data-tip]")) {
+    button.addEventListener("click", () => {
+      tip = Number(button.dataset.tip);
+      for (const other of document.querySelectorAll("[data-tip]")) {
+        other.setAttribute("aria-pressed", String(other === button));
+      }
+      update();
+    });
+  }
+  document.getElementById("bill").addEventListener("input", update);
+  document.getElementById("people").addEventListener("input", update);
+</script>
+</body>
+</html>

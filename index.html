@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Doors</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: var(--night); color: var(--chalk); min-height: 100vh; display: flex; flex-direction: column; }
+  header { padding: clamp(28px, 6vw, 72px) clamp(20px, 6vw, 84px) 0; }
+  h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1; margin: 0 0 14px; }
+  header p { max-width: 34em; margin: 0; color: #9aa3ad; }
+  #street { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 4vw, 64px); padding: 56px clamp(20px, 6vw, 84px) 0; }
+  .door { color: inherit; text-decoration: none; display: flex; flex-direction: column; }
+  .frame { position: relative; aspect-ratio: 1 / 1.6; max-height: 52vh; width: 100%; border: solid var(--chalk); border-width: 12px 12px 0; border-radius: 8px 8px 0 0; background: var(--lamp); perspective: 900px; }
+  .leaf { position: absolute; inset: 0; background: var(--chalk); box-shadow: inset 0 0 0 2px var(--night); transform-origin: left; transition: transform .9s cubic-bezier(.3, .7, .2, 1); }
+  .leaf::after { content: ""; position: absolute; right: 12%; top: 54%; width: 10px; height: 10px; border-radius: 50%; background: var(--night); }
+  .open .leaf { transform: rotateY(58deg); }
+  .open:hover .leaf, .open:focus-visible .leaf { transform: rotateY(72deg); }
+  .floor { height: 54px; background: linear-gradient(var(--lamp), transparent); opacity: 0; clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); }
+  .open .floor { opacity: .3; }
+  .sign { padding: 6px 0 40px; }
+  .sign b { display: block; font: 500 clamp(19px, 2vw, 26px)/1.15 var(--serif); }
+  .sign span { color: #9aa3ad; font-size: 15px; }
+  @media (max-width: 720px) { #street { grid-template-columns: 1fr 1fr; row-gap: 12px; } }
+  @media (prefers-reduced-motion: reduce) { .leaf { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Four Doors</h1>
+  <p>Four small tools for anyone who runs a shop in Boston. Nothing you type leaves this page.</p>
+</header>
+<main id="street"></main>
+
+<script>const DOORS = [];</script>
+<script src="price/door.js"></script>
+<script src="hours/door.js"></script>
+<script src="sign/door.js"></script>
+<script src="drawer/door.js"></script>
+<script>
+  for (const door of DOORS) {
+    const link = document.createElement("a");
+    link.className = door.open ? "door open" : "door";
+    link.href = door.folder + "/index.html";
+    link.innerHTML = '<div class="frame"><div class="leaf"></div></div><div class="floor"></div><div class="sign"><b></b><span></span></div>';
+    link.querySelector("b").textContent = door.name;
+    link.querySelector("span").textContent = door.open ? "Made by " + door.maker : "Not open yet";
+    document.getElementById("street").append(link);
+  }
+</script>
+</body>
+</html>
