@@ -3,6 +3,7 @@
 The group app from AI Access Lab, Navigator Training, Week 2.
 
 Open `index.html` in a browser. Each door leads to a tool built by one Navigator, in one folder.
+There are eight doors to choose from: `price`, `rent`, `sign`, `thanks`, `away`, `raffle`, `returns`, `checklist`. Each Navigator takes one.
 `example/index.html` is a finished tool, a tip splitter, to look at before you build yours.
 A door stays shut until its `door.js` says `open: true`.
 
